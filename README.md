@@ -5,6 +5,9 @@
 ## 🚧 Building right now
 
 <p>
+<a href="https://github.com/dhananjay6561/kaya"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-kaya-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-kaya-light.svg"/><img src="assets/project-kaya-light.svg" width="100%" alt="Kaya: a self-hosted personal AI agent that lives in WhatsApp and answers questions about your chats, built with Go, whatsmeow, Postgres with pgvector and Groq"/></picture></a>
+</p>
+<p>
 <a href="https://intervueclub.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-intervueclub-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-intervueclub-light.svg"/><img src="assets/project-intervueclub-light.svg" width="49%" alt="IntervueClub: free system design interview prep with deep-written problems and an HLD course, built with Next.js, Drizzle and Postgres"/></picture></a>
 <a href="https://github.com/dhananjay6561/dot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-dot-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-dot-light.svg"/><img src="assets/project-dot-light.svg" width="49%" alt="Dot: offline music player for Android and Nothing Phone with Glyph lights that react to the beat, built with Kotlin and Jetpack Compose"/></picture></a>
 </p>
@@ -31,6 +34,7 @@ I'm **Dhananjay Aggarwal**, a full stack developer from Bangalore, India. I buil
 
 ### Projects
 
+- **[Kaya](https://github.com/dhananjay6561/kaya)**: a self-hosted personal AI agent that lives in WhatsApp. It keeps your chats in your own Postgres database and answers questions about them, masking private details before anything reaches the cloud. Built with Go, whatsmeow, Postgres with pgvector and Groq.
 - **[IntervueClub](https://intervueclub.com)**: free system design interview prep, with deep-written problems like WhatsApp, Ticketmaster, Dropbox and rate limiters, plus an HLD fundamentals course. Built with Next.js, Drizzle and Postgres.
 - **[Dot](https://github.com/dhananjay6561/dot)**: a free, offline music player for Android and Nothing Phone, with Glyph lights that react to the music, beat-synced crossfade, a 10-band EQ and synced lyrics. Built with Kotlin and Jetpack Compose.
 - **[design-md-hub](https://github.com/dhananjay6561/design-md-hub)**: 120 brand design systems as plain-text DESIGN.md specs for AI coding agents, reverse engineered from live production sites.
