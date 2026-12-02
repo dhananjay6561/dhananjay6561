@@ -10,6 +10,7 @@
 @keyframes fan{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) * 1.6))}}
 @keyframes fill{0%,60%{transform:scaleX(1)}72%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+@keyframes pop{0%,6%{opacity:0;transform:translateY(6px)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
 .orbit{transform-box:view-box;animation:spin 9s linear infinite}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
@@ -22,5 +23,6 @@
 .fan{transform-box:view-box;animation:fan 5s ease-in-out infinite}
 .fill{transform-box:fill-box;transform-origin:left;animation:fill 6s cubic-bezier(.3,.7,.2,1) infinite}
 .nudge{animation:nudge 2.2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.line{opacity:0}.l0{opacity:1}}
+.pop{opacity:0;animation:pop 9s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.line{opacity:0}.l0{opacity:1}.pop{opacity:1}}
 </style><rect x="0.5" y="0.5" width="411" height="91" rx="14" fill="#0d1117" stroke="#30363d"/><rect x="22" y="22" width="48" height="48" rx="12" fill="#161b22" stroke="#30363d"/><g transform="translate(34 34)"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/></g><text x="86" y="44" font-size="17" font-weight="700" fill="#e6edf3">Email</text><text x="86" y="66" font-size="12.5" fill="#8b949e">dhananjay6561@gmail.com</text><g class="nudge"><path d="M371 53.0 L385 39.0 M375 39.0 H385 V49.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

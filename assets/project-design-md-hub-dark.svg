@@ -10,6 +10,7 @@
 @keyframes fan{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) * 1.6))}}
 @keyframes fill{0%,60%{transform:scaleX(1)}72%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+@keyframes pop{0%,6%{opacity:0;transform:translateY(6px)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
 .orbit{transform-box:view-box;animation:spin 9s linear infinite}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
@@ -22,5 +23,6 @@
 .fan{transform-box:view-box;animation:fan 5s ease-in-out infinite}
 .fill{transform-box:fill-box;transform-origin:left;animation:fill 6s cubic-bezier(.3,.7,.2,1) infinite}
 .nudge{animation:nudge 2.2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.line{opacity:0}.l0{opacity:1}}
+.pop{opacity:0;animation:pop 9s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.line{opacity:0}.l0{opacity:1}.pop{opacity:1}}
 </style><rect x="0.5" y="0.5" width="411" height="171" rx="14" fill="#0d1117" stroke="#30363d"/><rect x="22" y="20" width="94" height="22" rx="11" fill="#161b22" stroke="#30363d"/><circle class="ping" cx="34" cy="31" r="3.5" fill="#3fb950"/><circle cx="34" cy="31" r="3.5" fill="#3fb950"/><text x="44" y="35" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#e6edf3">CURATING</text><g class="nudge"><path d="M375 38 L389 24 M379 24 H389 V34" fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="22" y="76" font-size="21" font-weight="700" letter-spacing="-0.4" fill="#e6edf3">design-md-hub</text><text x="22" y="100" font-size="12.5" fill="#8b949e">120 brand design systems as</text><text x="22" y="118" font-size="12.5" fill="#8b949e">DESIGN.md specs for AI coding agents.</text><text x="22" y="152" font-size="11.5" font-weight="600" fill="#58a6ff">Markdown · HTML</text><g class="fan" style="--a:-18deg;transform-origin:325px 150px"><rect x="303" y="64" width="44" height="78" rx="8" fill="#1DB954" stroke="#0d1117" stroke-width="2"/></g><g class="fan" style="--a:-9deg;transform-origin:325px 150px"><rect x="303" y="64" width="44" height="78" rx="8" fill="#635BFF" stroke="#0d1117" stroke-width="2"/></g><g class="fan" style="--a:0deg;transform-origin:325px 150px"><rect x="303" y="64" width="44" height="78" rx="8" fill="#FF5A5F" stroke="#0d1117" stroke-width="2"/></g><g class="fan" style="--a:9deg;transform-origin:325px 150px"><rect x="303" y="64" width="44" height="78" rx="8" fill="#F24E1E" stroke="#0d1117" stroke-width="2"/></g><g class="fan" style="--a:18deg;transform-origin:325px 150px"><rect x="303" y="64" width="44" height="78" rx="8" fill="#e6edf3" stroke="#0d1117" stroke-width="2"/></g></svg>
