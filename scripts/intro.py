@@ -24,6 +24,10 @@ ABOUT = "Full stack developer from Bangalore, India."
 CHIPS = ["Full stack", "AI agents", "Android", "Dev tools"]
 
 PROJECTS = [
+    dict(slug="kaya", verb="Building", title="Kaya", wide=True,
+         desc=["Self-hosted personal AI agent that lives in WhatsApp.",
+               "Answers questions about your chats, on a machine you own."],
+         stack="Go · whatsmeow · Postgres + pgvector · Groq", motif="chat"),
     dict(slug="intervueclub", verb="Building", title="IntervueClub",
          desc=["Free system design interview prep:", "deep-written problems and an HLD course."],
          stack="Next.js · Drizzle · Postgres", motif="system"),
@@ -44,6 +48,8 @@ SOCIALS = [
     dict(slug="email", icon="gmail", color="#EA4335", title="Email", sub="dhananjay6561@gmail.com"),
 ]
 GREEN = {"dark": "#3fb950", "light": "#1a7f37"}
+# WhatsApp's own outgoing bubble and text colours
+BUBBLE = {"dark": ("#005c4b", "#e9edef"), "light": ("#d9fdd3", "#111b21")}
 NOTHING_RED = "#D71921"
 
 MOTION = """
@@ -58,6 +64,7 @@ MOTION = """
 @keyframes fan{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) * 1.6))}}
 @keyframes fill{0%,60%{transform:scaleX(1)}72%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+@keyframes pop{0%,6%{opacity:0;transform:translateY(6px)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
 .orbit{transform-box:view-box;animation:spin 9s linear infinite}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
@@ -70,7 +77,8 @@ MOTION = """
 .fan{transform-box:view-box;animation:fan 5s ease-in-out infinite}
 .fill{transform-box:fill-box;transform-origin:left;animation:fill 6s cubic-bezier(.3,.7,.2,1) infinite}
 .nudge{animation:nudge 2.2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.line{opacity:0}.l0{opacity:1}}
+.pop{opacity:0;animation:pop 9s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.line{opacity:0}.l0{opacity:1}.pop{opacity:1}}
 """
 
 
@@ -180,11 +188,20 @@ def motif(kind, theme, p, logo):
             out += (f'<rect x="280" y="{y}" width="100" height="7" rx="3.5" fill="{p["card"]}"/>'
                     f'<rect class="fill" style="animation-delay:{i * 0.25}s" x="280" y="{y}" width="{100 * share:.0f}" '
                     f'height="7" rx="3.5" fill="{color}"/>')
+    elif kind == "chat":
+        ox, oy = WIDE - 336, 70
+        size = "font-size=\"11.5\""
+        bg, ink = BUBBLE[theme]
+        out += (f'<g class="pop"><rect x="{ox + 84}" y="{oy}" width="230" height="28" rx="12" fill="{bg}"/>'
+                f'<text x="{ox + 97}" y="{oy + 18}" {size} fill="{ink}">what did Arjun say about friday?</text></g>')
+        out += (f'<g class="pop" style="animation-delay:1.2s"><rect x="{ox}" y="{oy + 36}" width="262" height="28" rx="12" '
+                f'fill="{p["rail"]}" stroke="{p["line"]}"/>'
+                f'<text x="{ox + 13}" y="{oy + 54}" {size} fill="{p["fg"]}">7pm at the usual place, he said on Tue.</text></g>')
     return out
 
 
 def project(theme, p, proj, logo):
-    w, h = HALF, 172
+    w, h = (WIDE if proj.get("wide") else HALF), 172
     inner = (f'<rect x="22" y="20" width="{8 * len(proj["verb"]) + 30}" height="22" rx="11" fill="{p["rail"]}" stroke="{p["line"]}"/>'
              f'<circle class="ping" cx="34" cy="31" r="3.5" fill="{GREEN[theme]}"/><circle cx="34" cy="31" r="3.5" fill="{GREEN[theme]}"/>'
              f'<text x="44" y="35" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{p["fg"]}">{proj["verb"].upper()}</text>')
@@ -194,7 +211,7 @@ def project(theme, p, proj, logo):
         inner += f'<text x="22" y="{100 + i * 18}" font-size="12.5" fill="{p["dim"]}">{escape(line)}</text>'
     inner += f'<text x="22" y="{h - 20}" font-size="11.5" font-weight="600" fill="{p["blue"]}">{escape(proj["stack"])}</text>'
     # keep the motif clear of the text column
-    inner += f'<g transform="translate(6 6)">{motif(proj["motif"], theme, p, logo)}</g>' if proj["motif"] not in ("system", "swatches") \
+    inner += f'<g transform="translate(6 6)">{motif(proj["motif"], theme, p, logo)}</g>' if proj["motif"] not in ("system", "swatches", "chat") \
         else motif(proj["motif"], theme, p, logo)
     alt = f'{proj["verb"]} {proj["title"]}: {" ".join(proj["desc"])} Built with {proj["stack"].replace(" · ", ", ")}.'
     return card(w, h, p, alt, inner)
