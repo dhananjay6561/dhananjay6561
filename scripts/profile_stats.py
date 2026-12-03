@@ -16,8 +16,9 @@ from contributions import (ASSETS, HALF, PALETTES, USER, WIDE, frame, graphql,
 
 # notebooks and markup inflate byte counts without saying much about the code
 HIDDEN_LANGS = {"Jupyter Notebook", "HTML", "CSS", "SCSS"}
-# mostly code I didn't write: a copy of the keploy landing site and a repo of bundled tools
-SKIPPED_REPOS = {"landing-staging", "100-days-of-ai"}
+# mostly code I didn't write: a copy of the keploy landing site, a repo of bundled tools,
+# and Stylofy, whose language count still includes the virtualenvs it used to commit
+SKIPPED_REPOS = {"landing-staging", "100-days-of-ai", "Stylofy"}
 
 YEAR_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
