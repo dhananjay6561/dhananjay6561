@@ -16,6 +16,8 @@ from contributions import (ASSETS, HALF, PALETTES, USER, WIDE, frame, graphql,
 
 # notebooks and markup inflate byte counts without saying much about the code
 HIDDEN_LANGS = {"Jupyter Notebook", "HTML", "CSS", "SCSS"}
+# mostly code I didn't write: a copy of the keploy landing site and a repo of bundled tools
+SKIPPED_REPOS = {"landing-staging", "100-days-of-ai"}
 
 YEAR_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -38,7 +40,7 @@ query($login: String!, $cursor: String) {
     }
     repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $cursor) {
       pageInfo { hasNextPage endCursor }
-      nodes { languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } }
+      nodes { name languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } }
     }
   }
 }"""
@@ -51,6 +53,8 @@ def fetch():
     lang_bytes, lang_color, page = Counter(), {}, first["repositories"]
     while True:
         for repo in page["nodes"]:
+            if repo["name"] in SKIPPED_REPOS:
+                continue
             for edge in repo["languages"]["edges"]:
                 name = edge["node"]["name"]
                 if name not in HIDDEN_LANGS:
