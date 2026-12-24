@@ -4,6 +4,7 @@
 
 ## 🚧 Building right now
 
+
 <p>
 <a href="https://github.com/dhananjay6561/kaya"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-kaya-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-kaya-light.svg"/><img src="assets/project-kaya-light.svg" width="100%" alt="Kaya: a self-hosted personal AI agent that lives in WhatsApp and answers questions about your chats, built with Go, whatsmeow, Postgres with pgvector and Groq"/></picture></a>
 </p>
