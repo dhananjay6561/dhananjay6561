@@ -46,8 +46,9 @@ PROJECTS = [
 ]
 SOCIALS = [
     dict(slug="linkedin", icon="linkedin", color="#0A66C2", title="LinkedIn", sub="in/dhananjay6561"),
+    dict(slug="instagram", icon="instagram", color="#E4405F", title="Instagram", sub="@dhananjaydontknow"),
     dict(slug="leetcode", icon="leetcode", color="#FFA116", title="LeetCode", sub="u/dhananjay6561"),
-    dict(slug="email", icon="gmail", color="#EA4335", title="Email", sub="dhananjay6561@gmail.com", wide=True),
+    dict(slug="email", icon="gmail", color="#EA4335", title="Email", sub="dhananjay6561@gmail.com"),
 ]
 GREEN = {"dark": "#3fb950", "light": "#1a7f37"}
 # WhatsApp's own outgoing bubble and text colours
@@ -211,7 +212,7 @@ def project(theme, p, proj, logo):
 
 
 def social(theme, p, s, path):
-    w, h = (WIDE if s.get("wide") else HALF), 92
+    w, h = HALF, 92
     color = s["color"]
     inner = (f'<rect x="22" y="22" width="48" height="48" rx="12" fill="{p["rail"]}" stroke="{p["line"]}"/>'
              f'<g transform="translate(34 34)"><path d="{path}" fill="{color}"/></g>'

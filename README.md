@@ -23,10 +23,11 @@
 
 <p>
 <a href="https://www.linkedin.com/in/dhananjay6561/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-linkedin-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/social-linkedin-light.svg"/><img src="assets/social-linkedin-light.svg" width="49%" alt="Connect with Dhananjay Aggarwal on LinkedIn"/></picture></a>
-<a href="https://leetcode.com/u/dhananjay6561/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-leetcode-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/social-leetcode-light.svg"/><img src="assets/social-leetcode-light.svg" width="49%" alt="Dhananjay Aggarwal on LeetCode"/></picture></a>
+<a href="https://www.instagram.com/dhananjaydontknow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-instagram-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/social-instagram-light.svg"/><img src="assets/social-instagram-light.svg" width="49%" alt="Follow @dhananjaydontknow on Instagram for 100 Days of AI"/></picture></a>
 </p>
 <p>
-<a href="mailto:dhananjay6561@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-email-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/social-email-light.svg"/><img src="assets/social-email-light.svg" width="100%" alt="Email Dhananjay at dhananjay6561@gmail.com"/></picture></a>
+<a href="https://leetcode.com/u/dhananjay6561/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-leetcode-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/social-leetcode-light.svg"/><img src="assets/social-leetcode-light.svg" width="49%" alt="Dhananjay Aggarwal on LeetCode"/></picture></a>
+<a href="mailto:dhananjay6561@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-email-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/social-email-light.svg"/><img src="assets/social-email-light.svg" width="49%" alt="Email Dhananjay at dhananjay6561@gmail.com"/></picture></a>
 </p>
 
 <details>
@@ -45,7 +46,9 @@ I'm **Dhananjay Aggarwal**, a full stack developer from Bangalore, India. I buil
 
 ### Find me
 
-[LinkedIn](https://www.linkedin.com/in/dhananjay6561/) · [LeetCode](https://leetcode.com/u/dhananjay6561/) · [All links](https://linktr.ee/Dj6561) · [Email](mailto:dhananjay6561@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/dhananjay6561/) · [Instagram](https://www.instagram.com/dhananjaydontknow) · [LeetCode](https://leetcode.com/u/dhananjay6561/) · [All links](https://linktr.ee/Dj6561) · [Email](mailto:dhananjay6561@gmail.com)
+
+Fun fact: "Don't know" really is my username.
 
 </details>
 
