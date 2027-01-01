@@ -6,10 +6,13 @@
 
 <p>
   
-<a href="https://github.com/dhananjay6561/kaya"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-kaya-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-kaya-light.svg"/><img src="assets/project-kaya-light.svg" width="100%" alt="Kaya: a self-hosted personal AI agent that lives in WhatsApp and answers questions about your chats, built with Go, whatsmeow, Postgres with pgvector and Groq"/></picture></a>
+<a href="https://github.com/dhananjay6561/kaya"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-kaya-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-kaya-light.svg"/><img src="assets/project-kaya-light.svg" width="100%" alt="Kaya: a self-hosted personal AI agent that lives in WhatsApp, answers from your chats and the web, and sends messages after your yes, built with Go, whatsmeow, Postgres with pgvector and Groq"/></picture></a>
 </p>
 <p>
-<a href="https://intervueclub.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-intervueclub-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-intervueclub-light.svg"/><img src="assets/project-intervueclub-light.svg" width="49%" alt="IntervueClub: free system design interview prep with deep-written problems and an HLD course, built with Next.js, Drizzle and Postgres"/></picture></a>
+<a href="https://github.com/dhananjay6561/kaya-dukaan"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-kaya-dukaan-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-kaya-dukaan-light.svg"/><img src="assets/project-kaya-dukaan-light.svg" width="100%" alt="Kaya Dukaan: a voice-first khata for kirana shops in India, on web and WhatsApp, built with Go, whatsmeow, Postgres and Groq"/></picture></a>
+</p>
+<p>
+<a href="https://intervueclub.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-intervueclub-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-intervueclub-light.svg"/><img src="assets/project-intervueclub-light.svg" width="49%" alt="IntervueClub: system design interview prep with deep-written problems and the System Design 101 course, built with Next.js, Drizzle and Postgres"/></picture></a>
 <a href="https://github.com/dhananjay6561/dot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-dot-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/project-dot-light.svg"/><img src="assets/project-dot-light.svg" width="49%" alt="Dot: offline music player for Android and Nothing Phone with Glyph lights that react to the beat, built with Kotlin and Jetpack Compose"/></picture></a>
 </p>
 <p>
@@ -31,12 +34,13 @@
 <details>
 <summary>About me, projects and links in plain text</summary>
 
-I'm **Dhananjay Aggarwal**, a full stack developer from Bangalore, India. I build web apps with Next.js and React, Android apps with Kotlin and Jetpack Compose, command-line tools in Go, and tooling for AI coding agents. I also break down one real AI tool a day in my **100 Days of AI** series on Instagram.
+I'm **Dhananjay Aggarwal**, a full stack developer from Bangalore, India. I build web apps with Next.js and React, Android apps with Kotlin and Jetpack Compose, command-line tools in Go, and tooling for AI coding agents. I also break down one real AI tool a day in my **100 Days of AI** series on Instagram, and I fix bugs in open source projects like Grafana, ts-proto, ChurchCRM and NVIDIA SkillEvaluator.
 
 ### Projects
 
-- **[Kaya](https://github.com/dhananjay6561/kaya)**: a self-hosted personal AI agent that lives in WhatsApp. It keeps your chats in your own Postgres database and answers questions about them, masking private details before anything reaches the cloud. Built with Go, whatsmeow, Postgres with pgvector and Groq.
-- **[IntervueClub](https://intervueclub.com)**: free system design interview prep, with deep-written problems like WhatsApp, Ticketmaster, Dropbox and rate limiters, plus an HLD fundamentals course. Built with Next.js, Drizzle and Postgres.
+- **[Kaya](https://github.com/dhananjay6561/kaya)**: a self-hosted personal AI agent that lives in WhatsApp. It keeps your chats in your own Postgres database, answers questions about them, searches the web, sets reminders, works with Google Calendar, Gmail, Drive and Sheets, and sends messages only after you say yes. Private details are hidden before a cloud model sees your chats. Built with Go, whatsmeow, Postgres with pgvector and Groq.
+- **[Kaya Dukaan](https://github.com/dhananjay6561/kaya-dukaan)**: a voice-first khata (credit ledger) for kirana shops in India, on the web and WhatsApp. The owner says a sale or payment in Hindi, English or Hinglish, and it writes the entry and reads the balance back. A team project, built with Go, whatsmeow, Postgres and Groq.
+- **[IntervueClub](https://intervueclub.com)**: system design interview prep, with deep-written problems like WhatsApp, Ticketmaster, Dropbox and rate limiters, plus the System Design 101 course. Built with Next.js, Drizzle and Postgres.
 - **[Dot](https://github.com/dhananjay6561/dot)**: a free, offline music player for Android and Nothing Phone, with Glyph lights that react to the music, beat-synced crossfade, a 10-band EQ and synced lyrics. Built with Kotlin and Jetpack Compose.
 - **[design-md-hub](https://github.com/dhananjay6561/design-md-hub)**: 120 brand design systems as plain-text DESIGN.md specs for AI coding agents, reverse engineered from live production sites.
 - **[diskwhy](https://github.com/dhananjay6561/diskwhy)**: a developer-focused CLI for disk analysis and cleanup, written in Go.
@@ -57,7 +61,7 @@ Fun fact: "Don't know" really is my username.
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/orgs-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/orgs-light.svg"/><img src="assets/orgs-light.svg" width="49%" alt="Merged PRs by org"/></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg"/><img src="assets/languages-light.svg" width="49%" alt="Merged PRs by language"/></picture>
 <!-- <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monthly-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/monthly-light.svg"/><img src="assets/monthly-light.svg" width="100%" alt="Merged PRs per month"/></picture> -->
 
-<sub>Merged PRs into org repos (private ones included) and other people's popular (1k+ stars) repos. Doesn't include my own repos. Refreshed every 2 hours by a workflow in this repo.</sub>
+<sub>Merged PRs into org repos (private ones included) and other people's popular (1k+ stars) repos. Doesn't include my own repos. Refreshed automatically, usually a few times a day, by a workflow in this repo.</sub>
 
 ### 🌍 Merged into
 
@@ -72,7 +76,7 @@ Fun fact: "Don't know" really is my username.
 <!-- <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monthly-contribs-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/monthly-contribs-light.svg"/><img src="assets/monthly-contribs-light.svg" width="100%" alt="Contributions per month"/></picture> -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/langs-light.svg"/><img src="assets/langs-light.svg" width="49%" alt="Languages by code in my repos"/></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/weekdays-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/weekdays-light.svg"/><img src="assets/weekdays-light.svg" width="49%" alt="Contributions by weekday"/></picture>
 
-<sub>Every contribution since May 2023, private repos included. Refreshed every 2 hours by the same workflow.</sub>
+<sub>Every contribution since May 2023, private repos included. Refreshed by the same workflow.</sub>
 
 ## 🛠️ Tech stack
 

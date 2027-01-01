@@ -26,10 +26,16 @@ CHIPS = ["Full stack", "AI agents", "Android", "Dev tools"]
 PROJECTS = [
     dict(slug="kaya", verb="Building", title="Kaya", wide=True,
          desc=["Self-hosted personal AI agent that lives in WhatsApp.",
-               "Answers questions about your chats, on a machine you own."],
-         stack="Go · whatsmeow · Postgres + pgvector · Groq", motif="chat"),
+               "Answers from your chats and the web, and sends messages after your yes."],
+         stack="Go · whatsmeow · Postgres + pgvector · Groq", motif="chat",
+         chat=[("what did Arjun say about friday?", 230), ("7pm at the usual place, he said on Tue.", 262)]),
+    dict(slug="kaya-dukaan", verb="Building", title="Kaya Dukaan", wide=True,
+         desc=["Voice-first khata for kirana shops in India, on web and WhatsApp.",
+               "Say a credit sale in Hindi or English and it goes in the ledger."],
+         stack="Go · whatsmeow · Postgres · Groq", motif="chat",
+         chat=[("Ramesh ne 260 udhaar liya", 190), ("Ramesh ke khaate mein ₹260 likh diye.", 250)]),
     dict(slug="intervueclub", verb="Building", title="IntervueClub",
-         desc=["Free system design interview prep:", "deep-written problems and an HLD course."],
+         desc=["System design interview prep:", "deep-written problems and a 101 course."],
          stack="Next.js · Drizzle · Postgres", motif="system"),
     dict(slug="dot", verb="Shipping", title="Dot",
          desc=["Offline music player for Android and", "Nothing Phone. Glyph lights on the beat."],
@@ -149,7 +155,7 @@ def hero(theme, p, avatar):
                 glow=(cx, cy, 260))
 
 
-def motif(kind, theme, p, logo):
+def motif(kind, theme, p, logo, chat=()):
     out = ""
     if kind == "system":
         out += (f'<path class="flow" d="M330 86 L296 124 M330 86 L366 124 M313 134 H349" fill="none" '
@@ -192,11 +198,13 @@ def motif(kind, theme, p, logo):
         ox, oy = WIDE - 336, 70
         size = "font-size=\"11.5\""
         bg, ink = BUBBLE[theme]
-        out += (f'<g class="pop"><rect x="{ox + 84}" y="{oy}" width="230" height="28" rx="12" fill="{bg}"/>'
-                f'<text x="{ox + 97}" y="{oy + 18}" {size} fill="{ink}">what did Arjun say about friday?</text></g>')
-        out += (f'<g class="pop" style="animation-delay:1.2s"><rect x="{ox}" y="{oy + 36}" width="262" height="28" rx="12" '
+        (ask, ask_w), (reply, reply_w) = chat
+        ax = ox + 314 - ask_w
+        out += (f'<g class="pop"><rect x="{ax}" y="{oy}" width="{ask_w}" height="28" rx="12" fill="{bg}"/>'
+                f'<text x="{ax + 13}" y="{oy + 18}" {size} fill="{ink}">{escape(ask)}</text></g>')
+        out += (f'<g class="pop" style="animation-delay:1.2s"><rect x="{ox}" y="{oy + 36}" width="{reply_w}" height="28" rx="12" '
                 f'fill="{p["rail"]}" stroke="{p["line"]}"/>'
-                f'<text x="{ox + 13}" y="{oy + 54}" {size} fill="{p["fg"]}">7pm at the usual place, he said on Tue.</text></g>')
+                f'<text x="{ox + 13}" y="{oy + 54}" {size} fill="{p["fg"]}">{escape(reply)}</text></g>')
     return out
 
 
@@ -212,7 +220,7 @@ def project(theme, p, proj, logo):
     inner += f'<text x="22" y="{h - 20}" font-size="11.5" font-weight="600" fill="{p["blue"]}">{escape(proj["stack"])}</text>'
     # keep the motif clear of the text column
     inner += f'<g transform="translate(6 6)">{motif(proj["motif"], theme, p, logo)}</g>' if proj["motif"] not in ("system", "swatches", "chat") \
-        else motif(proj["motif"], theme, p, logo)
+        else motif(proj["motif"], theme, p, logo, proj.get("chat", ()))
     alt = f'{proj["verb"]} {proj["title"]}: {" ".join(proj["desc"])} Built with {proj["stack"].replace(" · ", ", ")}.'
     return card(w, h, p, alt, inner)
 
