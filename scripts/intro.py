@@ -40,18 +40,14 @@ PROJECTS = [
     dict(slug="dot", verb="Shipping", title="Dot",
          desc=["Offline music player for Android and", "Nothing Phone. Glyph lights on the beat."],
          stack="Kotlin · Jetpack Compose", motif="matrix"),
-    dict(slug="design-md-hub", verb="Curating", title="design-md-hub",
+    dict(slug="design-md-hub", verb="Curating", title="design-md-hub", wide=True,
          desc=["120 brand design systems as", "DESIGN.md specs for AI coding agents."],
          stack="Markdown · HTML", motif="swatches"),
-    dict(slug="diskwhy", verb="Tinkering", title="diskwhy",
-         desc=["A CLI that finds what is eating your", "disk and cleans it up, safely."],
-         stack="Go · CLI", motif="terminal"),
 ]
 SOCIALS = [
     dict(slug="linkedin", icon="linkedin", color="#0A66C2", title="LinkedIn", sub="in/dhananjay6561"),
-    dict(slug="instagram", icon="instagram", color="#E4405F", title="Instagram", sub="@dhananjaydontknow"),
     dict(slug="leetcode", icon="leetcode", color="#FFA116", title="LeetCode", sub="u/dhananjay6561"),
-    dict(slug="email", icon="gmail", color="#EA4335", title="Email", sub="dhananjay6561@gmail.com"),
+    dict(slug="email", icon="gmail", color="#EA4335", title="Email", sub="dhananjay6561@gmail.com", wide=True),
 ]
 GREEN = {"dark": "#3fb950", "light": "#1a7f37"}
 # WhatsApp's own outgoing bubble and text colours
@@ -155,7 +151,7 @@ def hero(theme, p, avatar):
                 glow=(cx, cy, 260))
 
 
-def motif(kind, theme, p, logo, chat=()):
+def motif(kind, theme, p, logo, chat=(), dx=0):
     out = ""
     if kind == "system":
         out += (f'<path class="flow" d="M330 86 L296 124 M330 86 L366 124 M313 134 H349" fill="none" '
@@ -181,19 +177,8 @@ def motif(kind, theme, p, logo, chat=()):
         colors = ["#1DB954", "#635BFF", "#FF5A5F", "#F24E1E", p["fg"]]
         for i, color in enumerate(colors):
             angle = (i - 2) * 9
-            out += (f'<g class="fan" style="--a:{angle}deg;transform-origin:325px 150px">'
-                    f'<rect x="303" y="64" width="44" height="78" rx="8" fill="{color}" stroke="{p["card"]}" stroke-width="2"/></g>')
-    elif kind == "terminal":
-        out += (f'<rect x="270" y="52" width="122" height="96" rx="9" fill="{p["rail"]}" stroke="{p["line"]}"/>'
-                + "".join(f'<circle cx="{282 + i * 9}" cy="63" r="2.6" fill="{c}"/>'
-                          for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")))
-                + f'<text x="280" y="86" font-size="10.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" '
-                  f'fill="{p["fg"]}">$ diskwhy<tspan class="blink" fill="{p["blue"]}">▍</tspan></text>')
-        for i, (share, color) in enumerate(((0.92, p["orange"]), (0.64, p["blue"]), (0.38, p["dim"]))):
-            y = 98 + i * 14
-            out += (f'<rect x="280" y="{y}" width="100" height="7" rx="3.5" fill="{p["card"]}"/>'
-                    f'<rect class="fill" style="animation-delay:{i * 0.25}s" x="280" y="{y}" width="{100 * share:.0f}" '
-                    f'height="7" rx="3.5" fill="{color}"/>')
+            out += (f'<g class="fan" style="--a:{angle}deg;transform-origin:{325 + dx}px 150px">'
+                    f'<rect x="{303 + dx}" y="64" width="44" height="78" rx="8" fill="{color}" stroke="{p["card"]}" stroke-width="2"/></g>')
     elif kind == "chat":
         ox, oy = WIDE - 336, 70
         size = "font-size=\"11.5\""
@@ -220,13 +205,13 @@ def project(theme, p, proj, logo):
     inner += f'<text x="22" y="{h - 20}" font-size="11.5" font-weight="600" fill="{p["blue"]}">{escape(proj["stack"])}</text>'
     # keep the motif clear of the text column
     inner += f'<g transform="translate(6 6)">{motif(proj["motif"], theme, p, logo)}</g>' if proj["motif"] not in ("system", "swatches", "chat") \
-        else motif(proj["motif"], theme, p, logo, proj.get("chat", ()))
+        else motif(proj["motif"], theme, p, logo, proj.get("chat", ()), w - HALF)
     alt = f'{proj["verb"]} {proj["title"]}: {" ".join(proj["desc"])} Built with {proj["stack"].replace(" · ", ", ")}.'
     return card(w, h, p, alt, inner)
 
 
 def social(theme, p, s, path):
-    w, h = HALF, 92
+    w, h = (WIDE if s.get("wide") else HALF), 92
     color = s["color"]
     inner = (f'<rect x="22" y="22" width="48" height="48" rx="12" fill="{p["rail"]}" stroke="{p["line"]}"/>'
              f'<g transform="translate(34 34)"><path d="{path}" fill="{color}"/></g>'
